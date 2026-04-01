@@ -1,40 +1,411 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Sweet Treats Bakery</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sweet Treats Bakery – Order delicious homemade cakes for birthdays, weddings, and special occasions. Chocolate, Vanilla, Red Velvet & more!">
+    <title>Sweet Treats Bakery | Delicious Homemade Cakes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Sweet Treats Bakery 🎂</h1>
-        <p>Delicious Homemade Cakes Made with Love</p>
-    </header>
+    <!-- Floating Particles Background -->
+    <div class="particles" id="particles"></div>
 
-    <section class="about">
-        <h2>About Us</h2>
-        <p>We bake fresh homemade cakes for birthdays, weddings, and special occasions.</p>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">🎂</span>
+                <span class="logo-text">Sweet Treats</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Our Cakes</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge animate-on-scroll">🍰 Freshly Baked Daily</div>
+            <h1 class="hero-title animate-on-scroll">
+                Handcrafted Cakes<br>
+                <span class="gradient-text">Made with Love</span>
+            </h1>
+            <p class="hero-subtitle animate-on-scroll">
+                Indulge in our exquisite collection of homemade cakes, baked fresh for your 
+                birthdays, weddings, and every special moment worth celebrating.
+            </p>
+            <div class="hero-buttons animate-on-scroll">
+                <a href="#menu" class="btn btn-primary">
+                    <span>Explore Cakes</span>
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+            <div class="hero-stats animate-on-scroll">
+                <div class="stat">
+                    <span class="stat-number" data-count="5000">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-count="50">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Cake Varieties</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-count="10">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual animate-on-scroll">
+            <div class="hero-image-wrapper">
+                <img src="images/chocolate-cake.png" alt="Delicious Chocolate Cake" class="hero-image">
+                <div class="hero-image-glow"></div>
+            </div>
+            <div class="floating-badge badge-1">🎂 Premium</div>
+            <div class="floating-badge badge-2">⭐ 4.9 Rating</div>
+            <div class="floating-badge badge-3">🚚 Free Delivery</div>
+        </div>
     </section>
 
-    <section class="menu">
-        <h2>Our Cakes</h2>
-        <ul>
-            <li>Chocolate Cake - ₹500</li>
-            <li>Vanilla Cake - ₹400</li>
-            <li>Red Velvet Cake - ₹700</li>
-            <li>Black Forest Cake - ₹600</li>
-        </ul>
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Our Story</span>
+                <h2 class="section-title">Why Sweet Treats?</h2>
+                <p class="section-subtitle">Every cake tells a story. Ours begins with the finest ingredients and a passion for perfection.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🌿</div>
+                    <h3>Fresh Ingredients</h3>
+                    <p>We source only the finest, locally-sourced natural ingredients for every recipe.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3>Expert Bakers</h3>
+                    <p>Our master bakers bring years of experience and artistry to every creation.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Custom Designs</h3>
+                    <p>From elegant weddings to fun birthdays, we create cakes that match your vision.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Same-day delivery available so your celebrations are never kept waiting.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="order">
-        <h2>Place Your Order</h2>
-        <button onclick="orderNow()">Order Now</button>
-        <p id="message"></p>
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Menu</span>
+                <h2 class="section-title">Our Signature Cakes</h2>
+                <p class="section-subtitle">Handcrafted with love, each cake is a masterpiece of flavor and design.</p>
+            </div>
+            <div class="cake-grid">
+                <!-- Chocolate Cake -->
+                <div class="cake-card animate-on-scroll" data-name="Chocolate Cake" data-price="500">
+                    <div class="cake-image-wrapper">
+                        <img src="images/chocolate-cake.png" alt="Chocolate Cake" class="cake-image">
+                        <div class="cake-overlay">
+                            <button class="quick-view-btn" onclick="quickView('Chocolate Cake', 500, 'images/chocolate-cake.png', 'Rich, decadent chocolate layers with silky ganache and fresh berries.')">Quick View</button>
+                        </div>
+                        <span class="cake-badge bestseller">🔥 Bestseller</span>
+                    </div>
+                    <div class="cake-info">
+                        <div class="cake-rating">⭐⭐⭐⭐⭐ <span>(128)</span></div>
+                        <h3 class="cake-name">Chocolate Cake</h3>
+                        <p class="cake-desc">Rich, decadent chocolate layers with silky ganache and fresh berries.</p>
+                        <div class="cake-footer">
+                            <span class="cake-price">₹500</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Chocolate Cake', 500)">
+                                <span class="btn-text">Add to Cart</span>
+                                <span class="btn-icon">+</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vanilla Cake -->
+                <div class="cake-card animate-on-scroll" data-name="Vanilla Cake" data-price="400">
+                    <div class="cake-image-wrapper">
+                        <img src="images/vanilla-cake.png" alt="Vanilla Cake" class="cake-image">
+                        <div class="cake-overlay">
+                            <button class="quick-view-btn" onclick="quickView('Vanilla Cake', 400, 'images/vanilla-cake.png', 'Classic vanilla sponge with creamy buttercream frosting and sprinkles.')">Quick View</button>
+                        </div>
+                        <span class="cake-badge popular">💛 Popular</span>
+                    </div>
+                    <div class="cake-info">
+                        <div class="cake-rating">⭐⭐⭐⭐⭐ <span>(96)</span></div>
+                        <h3 class="cake-name">Vanilla Cake</h3>
+                        <p class="cake-desc">Classic vanilla sponge with creamy buttercream frosting and sprinkles.</p>
+                        <div class="cake-footer">
+                            <span class="cake-price">₹400</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Vanilla Cake', 400)">
+                                <span class="btn-text">Add to Cart</span>
+                                <span class="btn-icon">+</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Red Velvet Cake -->
+                <div class="cake-card animate-on-scroll" data-name="Red Velvet Cake" data-price="700">
+                    <div class="cake-image-wrapper">
+                        <img src="images/red-velvet-cake.png" alt="Red Velvet Cake" class="cake-image">
+                        <div class="cake-overlay">
+                            <button class="quick-view-btn" onclick="quickView('Red Velvet Cake', 700, 'images/red-velvet-cake.png', 'Velvety red layers with luscious cream cheese frosting.')">Quick View</button>
+                        </div>
+                        <span class="cake-badge premium">👑 Premium</span>
+                    </div>
+                    <div class="cake-info">
+                        <div class="cake-rating">⭐⭐⭐⭐⭐ <span>(154)</span></div>
+                        <h3 class="cake-name">Red Velvet Cake</h3>
+                        <p class="cake-desc">Velvety red layers with luscious cream cheese frosting.</p>
+                        <div class="cake-footer">
+                            <span class="cake-price">₹700</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Red Velvet Cake', 700)">
+                                <span class="btn-text">Add to Cart</span>
+                                <span class="btn-icon">+</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Black Forest Cake -->
+                <div class="cake-card animate-on-scroll" data-name="Black Forest Cake" data-price="600">
+                    <div class="cake-image-wrapper">
+                        <img src="images/black-forest-cake.png" alt="Black Forest Cake" class="cake-image">
+                        <div class="cake-overlay">
+                            <button class="quick-view-btn" onclick="quickView('Black Forest Cake', 600, 'images/black-forest-cake.png', 'Chocolate sponge layered with cherries and whipped cream.')">Quick View</button>
+                        </div>
+                        <span class="cake-badge classic">🍒 Classic</span>
+                    </div>
+                    <div class="cake-info">
+                        <div class="cake-rating">⭐⭐⭐⭐⭐ <span>(112)</span></div>
+                        <h3 class="cake-name">Black Forest Cake</h3>
+                        <p class="cake-desc">Chocolate sponge layered with cherries and whipped cream.</p>
+                        <div class="cake-footer">
+                            <span class="cake-price">₹600</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Black Forest Cake', 600)">
+                                <span class="btn-text">Add to Cart</span>
+                                <span class="btn-icon">+</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <footer>
-        <p>Contact: 9876543210 | sweets@email.com</p>
+    <!-- Order / CTA Section -->
+    <section class="order-section" id="order">
+        <div class="section-container">
+            <div class="order-cta animate-on-scroll">
+                <div class="cta-content">
+                    <span class="section-tag light">🎉 Special Offer</span>
+                    <h2 class="cta-title">Get 20% Off Your First Order!</h2>
+                    <p class="cta-text">Order any cake today and enjoy a special discount on your first purchase. Use code <strong>SWEET20</strong> at checkout.</p>
+                    <button class="btn btn-primary btn-large" onclick="openOrderModal()">
+                        <span>Order Now</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+                <div class="cta-decoration">
+                    <span class="cta-emoji cta-emoji-1">🎂</span>
+                    <span class="cta-emoji cta-emoji-2">🍰</span>
+                    <span class="cta-emoji cta-emoji-3">🧁</span>
+                    <span class="cta-emoji cta-emoji-4">🎉</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <a href="#" class="footer-logo">
+                        <span class="logo-icon">🎂</span>
+                        <span class="logo-text">Sweet Treats</span>
+                    </a>
+                    <p>Bringing sweetness to every celebration since 2016. Handcrafted cakes made with love and the finest ingredients.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Our Cakes</a></li>
+                        <li><a href="#order">Order Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>📞 99999xxxxx</li>
+                        <li>✉️ sweets@email.com</li>
+                        <li>📍 123 Baker St, Sweet City</li>
+                        <li>🕐 9:00 AM – 9:00 PM</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">📸</a>
+                        <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sweet Treats Bakery. All rights reserved. Made with 🤍</p>
+            </div>
+        </div>
     </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty" id="cartEmpty">
+                <span class="empty-icon">🧁</span>
+                <p>Your cart is empty</p>
+                <span>Add some delicious cakes!</span>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-price" id="totalPrice">₹0</span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="checkout()">
+                <span>Proceed to Checkout</span>
+                <span class="btn-arrow">→</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quickViewOverlay" onclick="closeQuickView()"></div>
+    <div class="modal" id="quickViewModal">
+        <button class="modal-close" onclick="closeQuickView()">✕</button>
+        <div class="modal-body">
+            <div class="modal-image-wrapper">
+                <img src="" alt="" class="modal-image" id="modalImage">
+            </div>
+            <div class="modal-info">
+                <h2 id="modalName"></h2>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-rating">⭐⭐⭐⭐⭐ <span>Excellent</span></div>
+                <div class="modal-pricing">
+                    <span class="modal-price" id="modalPrice"></span>
+                    <span class="modal-old-price" id="modalOldPrice"></span>
+                </div>
+                <div class="quantity-selector">
+                    <label>Quantity:</label>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeModalQty(-1)">−</button>
+                        <span class="qty-value" id="modalQty">1</span>
+                        <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-full" id="modalAddBtn" onclick="addModalToCart()">
+                    <span>Add to Cart</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal-overlay" id="orderOverlay" onclick="closeOrderModal()"></div>
+    <div class="modal order-modal" id="orderModal">
+        <button class="modal-close" onclick="closeOrderModal()">✕</button>
+        <div class="order-modal-body">
+            <div class="order-form-section" id="orderFormSection">
+                <h2>📝 Place Your Order</h2>
+                <p>Fill in your details and we'll get your cakes ready!</p>
+                <form id="orderForm" onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label for="customerName">Your Name</label>
+                        <input type="text" id="customerName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number</label>
+                        <input type="tel" id="customerPhone" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Delivery Address</label>
+                        <textarea id="customerAddress" placeholder="Enter delivery address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryDate">Delivery Date</label>
+                        <input type="date" id="deliveryDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialNotes">Special Notes (Optional)</label>
+                        <textarea id="specialNotes" placeholder="Any special requests? (e.g., message on cake, dietary needs)" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <span>Confirm Order</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </form>
+            </div>
+            <div class="order-success-section" id="orderSuccessSection" style="display:none;">
+                <div class="success-animation">
+                    <span class="success-icon">✅</span>
+                </div>
+                <h2>Order Placed Successfully!</h2>
+                <p>Thank you for your order! We'll contact you shortly to confirm the details.</p>
+                <div class="order-summary" id="orderSummary"></div>
+                <button class="btn btn-primary" onclick="closeOrderModal()">
+                    <span>Continue Shopping</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message" id="toastMessage">Item added to cart!</span>
+    </div>
 
     <script src="script.js"></script>
 </body>
